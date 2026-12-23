@@ -70,7 +70,7 @@ def floor(r,m):
     x0,y0,x1,y1=R[r]; col('floor'); B(x0-.08,y0-.08,-.05,x1+.08,y1+.08,0,M[m])
 floor('kid','floor');floor('bed','floor');floor('liv','floor');floor('hall','tilef' ); 
 col('floor')
-floor('kit','floor' if A and not LX else 'tilef'); floor('bath','tilef'); B(-.1,8.35,-.05,3.66,YE+.1,.001,M['floor']); B(0,8.42,-.05,.92,YE,.004,M['tilef'])
+floor('kit','floor' if A and not LX else 'tilef'); floor('bath','tilef'); B(-.1,8.35,-.05,3.66,YE+.1,.001,M['floor'])
 col('ceil'); B(-O,-O,H,XE+.42,YE+.42,H+.1,M['ceil'])
 # door thresholds
 def liner(r,side,m,ops=(),z0=0,z1=H,t=.006,a=None,b=None):
@@ -94,7 +94,7 @@ liner('kid','N','wall');liner('kid','S','acc_kid' if not C else 'wall');liner('k
 if C: liner('kid','N','acc_kid',t=.008)
 elif 1: liner('kid','N','acc_kid',t=.008,z1=1.25); liner('kid','S','wall',t=.008,z0=1.25)
 liner('bed','S','acc_bed');liner('bed','N','wall');liner('bed','E','wall',wins[3:]);liner('bed','W','wall',a=6.7,b=8.42)
-liner('dress','S','wall');liner('dress','N','wall',[md],a=.92,b=3.66);liner('dress','W','tilew');liner('dress','N','tilew',a=0,b=.92);liner('dress','S','tilew',a=0,b=.92,t=.008)
+liner('dress','S','wall');liner('dress','N','wall',[md]);liner('dress','W','wall')
 for s in'NE': liner('bath',s,'tilew')
 liner('bath','W','tilea');liner('bath','S','tilew',[bd])
 # box shaft in bathroom
@@ -541,17 +541,17 @@ if BB:
 else: cyl(4.16,6.72,0,0.001,.001,M['white']);B(3.92,6.712,.95,4.40,6.722,1.85,M['mirror'],.004)
 cush(4.16,7.28,.42,.40,.40,.12,M['chair'],.4,.55);cyl(4.16,7.28,.02,.37,.13,M['metal'],r2=.16);vase(4.5,6.88,.74,.5);cyl(3.85,6.9,.74,.84,.025,M['pil3'])
 B(4.72,6.71,.24,6.42,7.00,.46,M['front2' if not BB else 'front'],.004);tv(5.57,6.725,0,1.12,.95);books(4.95,6.86,.46,3,flat=True)
-# DRESSING + SHOWER
-W0,W1=.97,3.60; wm=M['front' if not C else 'white']; back=9.872
+# DRESSING
+W0,W1=.01,3.60; wm=M['front' if not C else 'white']; back=9.872
 B(W0,9.86,0,W1,back,2.6,M['front2' if not BB else 'front']);B(W0,9.32,0,W1,back,.08,wm);B(W0,9.32,2.58,W1,back,2.62 if C else H-.002,wm)
-xs=[W0,1.62,2.28,2.94,W1]
+xs=[W0,.73,1.45,2.17,2.89,W1]
 for i,x in enumerate(xs): B(min(x,W1-.025),9.32,.08,min(x,W1-.025)+.025,back,2.58,wm,.002)
 import random;qq=random.Random(3)
-for i in range(4):
+for i in range(5):
     a,b=xs[i]+.025,xs[i+1]
     B(a,9.34,2.18,b,back,2.20,wm);B(a,9.36,2.172,b,9.375,2.18,M['led'])
     for k in range(2): B(a+.03+k*.3,9.45,2.20,a+.29+k*.3,9.82,2.42,M['sofa2' if k else 'pil2'],.02)
-    if i in(0,2):
+    if i in(1,3):
         rod((a,9.6,2.08),(b,9.6,2.08),.012,M['metal'])
         for k in range(9): u=a+.05+k*(b-a-.1)/8; cush(u,9.6,1.52 if i else 1.45,.045,.44,1.02 if i else 1.16,M[qq.choice(['pil1','pil2','throw','linen','pil3','sofa','drape'])],.5,.5,20,14)
         for z in(.10,.33): B(a+.003,9.325,z,b-.003,9.345,z+.21,M['front2' if not BB else 'front'],.003);B(a+.24,9.31,z+.16,b-.24,9.326,z+.17,M['metal'])
@@ -562,10 +562,9 @@ for i in range(4):
             for k in range(2):
                 for s in range(3): B(a+.04+k*.30,9.42,z+.024+s*.05,a+.29+k*.30,9.76,z+.07+s*.05,M[qq.choice(['pil1','pil2','throw','linen','sofa'])],.018,3)
         for z in(.10,.40): B(a+.003,9.325,z,b-.003,9.345,z+.28,M['front2' if not BB else 'front'],.003);B(a+.24,9.31,z+.22,b-.24,9.326,z+.23,M['metal'])
-FX('fix')
-shower(.0,8.42,.92,9.87,'S'); B(.92,8.43,.01,.928,9.32,2.05,M['glass']);B(.915,8.43,2.05,.933,9.32,2.07,M['metal']);B(.915,8.83,0,.933,8.845,2.05,M['metal']);rod((.95,8.90,.95),(.95,8.90,1.25),.009,M['metal']);B(.90,9.30,0,.97,YE,H,M['tilew']);B(.90,8.42,0,.94,9.32,.02,M['metal'])
+B(.006,8.54,.10,.022,9.20,2.12,M['metal'],.003);B(.02,8.56,.12,.026,9.18,2.10,M['mirror'])
 FX('furn')
-rug(1.25,8.62,2.45,9.20)
+rug(.75,8.60,2.45,9.20)
 if EMPTY: bpy.data.collections['furn'].hide_render=True
 # ---------- world, sun
 w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=next(n for n in w.node_tree.nodes if n.type=='BACKGROUND');bg.inputs[0].default_value=(.80,.90,1,1);bg.inputs[1].default_value=1.6

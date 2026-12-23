@@ -15,21 +15,21 @@ RM=[('sofa','Hol, divan qismi',"Burchak divan 2,34 m. O'tirgan joydan ekrangacha
 ('tv','Kolonna va televizor',"Kolonna yashirilmadi, mebelga aylandi: bir tomoni TV, ikkinchi tomoni kitob javoni."),
 ('kitchen','Oshxona',"G shaklida, shiftgacha. Kotyol o'ng burchakdagi shkaf ichida, muzlatkich eshik yonida."),
 ('bed','Katta yotoqxona',"Karavot 160×200, deraza oldida zich parda. Garderob shu xonaga ochiq."),
-('dress','Garderob va dush',"Chapda 2,6 m shkaf, oxirida shisha eshikli dush 92×146."),
+('dress','Garderob',"Butun devor bo'ylab 3,6 m shkaf, oxirida bo'yi baravar oyna."),
 ('kid','Bolalar xonasi',"Ikkita karavot 90×200, tortmalari bilan. Umumiy stol deraza tagida, ikki tomonda shkaf."),
 ('bath','Vanna',"Dush 90×100, osma unitaz, rakovina tagida tortma. Unitaz ustida shkaf."),
 ('hall','Koridor',"Shiftgacha shkaf, o'tirgich va ilgich. Bo'yi baravar oyna qarshi devorda.")]
 FUR=[('Koridor',"Shkaf 134×50×262, o'tirgichli ilgich 66×42, oyna 60×170"),('Hol',"Stol 160×90 va 6 stul, burchak divan 234×152, TV javon 166×62, jurnal stoli Ø64, gilamlar 196×210 va 270×163"),
 ('Oshxona',"Pastki qator 245 va 158 sm, chuqurligi 60; tepa shkaf 35 sm; stol 117×70 va 4 stul; muzlatkich 60; idish yuvgich 45 yoki 60; kir mashina 60"),
-('Katta yotoqxona',"Karavot 160×200, 2 tumba 44, pardoz stoli 92×37, TV tumba 170×29"),('Garderob',"Ochiq shkaf 263×55, 4 bo'lim: 2 ta ilgichli, 2 ta tokchali"),
+('Katta yotoqxona',"Karavot 160×200, 2 tumba 44, pardoz stoli 92×37, TV tumba 170×29"),('Garderob',"Ochiq shkaf 359×55, 5 bo'lim: 2 ta ilgichli, 3 ta tokchali. Oyna 66×200"),
 ('Bolalar xonasi',"2 karavot 90×200, stol 116×50 va 2 stul, 2 shkaf 110×47×250"),('Vanna',"Rakovina tumbasi 73×46, osma unitaz, unitaz ustida shkaf 70×20")]
-QS=[("Yotoqxona dushini baribir qoldirasizmi?","U yerga suv ham, kanalizatsiya ham bormagan. Rasmda faqat vannada shaxta ko'rinadi. Dushdan u yergacha 11 m, bunga 33 sm nishab kerak, pol ostiga sig'maydi. Yaqinda stoyak bo'lmasa, nasos (sololift) qo'yiladi yoki dushdan voz kechiladi. Tavsiyam: qilmang."),
-("Uy nechanchi qavatda, ostida kim yashaydi?","Dush pastdagi qo'shnining yashash xonasi ustiga tushishi mumkin. Buning uchun ruxsat va ikki qavat gidroizolyatsiya masalasi bor."),
+QS=[("Kanalizatsiya stoyagi qayerda?","Suv va svet eshikkacha kelgan. Kanalizatsiya trubasini (Ø110) vannadagi shaxtada deb oldim. Boshqa joyda bo'lsa, unitaz va oshxona joyi o'zgaradi."),
+("Planirovkada nimani o'zgartirmoqchisiz?","Gazoblok pardevorni hozir ko'chirsa bo'ladi. Kolonna va tashqi devorga tegilmaydi. Vanna va oshxona stoyak yonida qolgani ma'qul. Suvoq, styajka va quvurdan oldin hal qiling."),
 ("63 m² ga balkon kiradimi va shift balandligi qancha?","Smetadagi 62,81 m² ni balkonsiz deb oldim. Kirsa, hamma xona mos ravishda kichrayadi. Shiftni 2,70 m deb oldim."),
 ("Issiq pol individual kotyoldan ishlaydimi?","Smetada ikki konturli 16 kVt kotyol bor, shunga asosladim. Markaziy isitishga suvli issiq pol ulash odatda taqiqlanadi."),
 ("Pol qancha ko'tarilishi mumkin?","Issiq pol uchun 7 dan 9 sm gacha qatlam kerak. Yotoqxonalarda ham shuncha styajka quyiladi, aks holda eshikda zina chiqadi."),
 ("Bolalar nechta, yoshi va jinsi?","Hozir ikki bola uchun neytral ranglarda chizdim."),
-("12 000 $ budjetga kotyol va eshiklar ham kiradimi?","Hisobda ikkalasi ham bor, birga taxminan 700 $. Alohida olsangiz, shuncha bo'shaydi.")]
+("Gaz kvartiraga kirganmi?","Kotyol va plita uchun kerak. Gaz ulash va uning loyihasi hisobga kirmagan.")]
 FIX=[("Oxirgi jami 617 207 so'm kam","80 560 900 + 3 500 000 + 805 609 + 6 444 872 = 91 311 381 bo'ladi, qog'ozda 90 694 174 yozilgan."),
 ("Rakovina narxi ikki xil","1 dona 1 150 000 so'm, jami esa 800 000 so'm."),
 ("Shpatlyovka ikki qatlamga yetmaydi","275 m² × 2 × 4 100 = 2 255 000, qog'ozda 1 850 000."),
@@ -44,7 +44,8 @@ DIF=[('Umumiy taassurot',dict(D="To'q yog'och, marmar, latun. Mehmonxonaga o'xsh
 ('Kuchli tomoni',dict(D="Pulga nisbatan eng qimmat ko'rinishi",A="Xona eng keng ko'rinadi, tozalash oson",B="Uzoq vaqt eskirmaydi",C="Eng arzon, devor nuqsonini yashiradi")),
 ('Zaif tomoni',dict(D="Reykada chang ko'rinadi, to'q rang yaxshi yorug'lik talab qiladi",A="Devor juda tekis bo'lishi shart, xato darrov ko'rinadi",B="Eng qimmat, ustaga eng ko'p bog'liq",C="Oboy choki 7-10 yilda yangilanadi")),
 ('Usta mahorati',dict(D="O'rta",A="Yuqori",B="Eng yuqori",C="Oddiy"))]
-SAVE=[("Yotoqxona dushi olib tashlanadi","Eng katta tejash. Kanalizatsiya muammosi ham yo'qoladi, garderob kattalashadi. Rasmlarda dush hali turibdi."),
+SAVE=[("Yotoqxona dushi olib tashlandi","Kanalizatsiya muammosi yo'qoldi. Garderob shkafi 2,6 dan 3,6 metrga uzaydi."),
+("Kotyol va ko'cha eshigi hisobdan chiqdi","Ikkalasi ham bor. Kotyolni ulash haqi va 4 ta ichki eshik hisobda qoldi."),
 ("Gipsokarton shift faqat hol, koridor, vanna va garderobda","Oshxona va yotoqxonalarda shift shpatlyovka qilinib bo'yaladi. Spot 33 emas, 22 dona."),
 ("Reyka faqat divan orqasida, lyustralar soddaroq","Bu faqat \"Premium, arzon yechim\" uchun. Karavot orqasi to'qroq bo'yoq bilan ajratiladi."),
 ("Bularda tejamang","Gidroizolyatsiya, issiq pol quvuri, mis kabel va УЗО. Hammasi pol va devor ichida qoladi, keyin buzib tuzatiladi.")]
@@ -56,6 +57,5 @@ ENG=[("Kabel","Uzkabel ВВГнг-LS, mis","Rozetkaga 3×2,5 (180 m), svetga 3×
 ("Issiq pol","KAS PEX-b yoki Valtec 16×2","290 m, 6 kontur. Har bir kontur ulanmagan bitta quvur bo'lsin."),
 ("Unitaz moduli","Geberit yoki Grohe. Arzoni: nomsiz 4 tasi 1 da","Hisobda arzoni olingan. Modul devor ichida qoladi, qo'shimcha pul chiqsa, birinchi shuni yaxshilang.")]
 CREW=["Elektrik va santexnikni bitta umumiy ustaga emas, alohida mutaxassisga bering.","Tugagan bitta ishini borib ko'ring, oldingi mijozi bilan gaplashing.","Pulni bosqichma-bosqich bering: quvur va kabel sinovdan o'tgach, suvoqdan keyin, oxirgisi topshirganda.","Suvoqdan oldin hamma devorni ruletka bilan rasmga oling.","Yozma kafolat oling, kamida 1 yil."]
-DU=[("Dush, kafel, oyna, smesitel va ish haqi","6,2 mln","6,2 mln"),("Issiq va sovuq suv, 11 m chiqarish quvuri","1,8 mln","1,8 mln"),("Nasos (Sololift WC-3 turi)","kerak emas","7,8 mln"),("Qo'shiladi","8 mln, 670 $","15,8 mln, 1 300 $")]
 EM=dict(sofa=("Hol, divan tomoni","Aksent devor va shift yorug'ligi ta'mir vaqtida tayyor bo'ladi."),dining=("Hol, kirish tomondan","Kolonna ochiq turibdi. Keyin ikki yoniga javon qo'yiladi."),kitchen=("Oshxona","Suv, gaz va rozetka nuqtalari mebel chizmasi bo'yicha oldindan chiqariladi."),bed=("Katta yotoqxona","Radiator deraza tagida, karavot devori tayyor."),kid=("Bolalar xonasi","Radiator bor, issiq pol yo'q."),top=("Umumiy ko'rinish","Mebelsiz holat tepadan."))
 SRC=[("service-eco.uz, usta narxlari","https://service-eco.uz/remont-kvartir/"),("service-eco.uz, styajka","https://service-eco.uz/remont-kvartir/otdelochnye-raboty/styazhka-pola/"),("service-eco.uz, unitaz o'rnatish","https://service-eco.uz/santehnik/ustanovka-unitaza/"),("ustabor.uz, 2026 remont","https://www.ustabor.uz/ru/blog/remont-kvartiry-i-doma-v-tashkente-2026-ceny-za-m-vidy-rabot-i-smety"),("ustabor.uz, santexnik","https://www.ustabor.uz/uz/blog/2026-yilda-toshkentda-santexnik-chaqirish-narxi-haqiqiy-narxlar-va-xizmatlar-tahlili"),("ustabor.uz, elektrik","https://www.ustabor.uz/ru/blog/uslugi-elektrika-v-tashkente-chto-vhodit-opisanie-ceny"),("OLX, Toshkent viloyati ustalari","https://www.olx.uz/oz/uslugi/stroitelstvo-otdelka-remont/stroitelnye-uslugi/toshkent-oblast/q-aboy/"),("Europol, laminat","https://europol.uz/en/laminat-narxi"),("Natisston SPC","https://glotr.uz/laminat-spc-natisston-gaula-p-958999/"),("Keramogranit, glotr.uz","https://glotr.uz/kafeli-v-tashkente/?d488=3618"),("Orient Ceramic","https://glotr.uz/showcase/orient-ceramic-39060/"),("Rotband","https://stroyka.uz/offer/klei-knauf-rotband"),("Issiq pol quvuri KAS","https://glotr.uz/truba-dlya-teplogo-pola-f16-kas-pex-b-iz-sshitogo-polietilena-turtsiya-p-605598/"),("Kollektorlar","https://www.prom.uz/section/kollektory/"),("Marshall bo'yoq","https://www.prom.uz/ads/vodoemulsionnaya-matovaya-kraska-marshall-export-mat-75l/"),("Flizelin oboy","https://stroyka.uz/offer/vinilovye-oboi-na-flizelinovoi-osnove-polumoyushhiesya-106-10-m-obemnye-ottocento"),("MDF reyka","https://glotr.uz/potolochnie-i-nastennie-reyki-iz-mdf-p-533531/"),("Mis kabel","https://schetchik.uz/product/vvgnga-ls-3kh25ok-1/"),("Eshiklar","https://www.prom.uz/tags/dveri-iz-mdf/"),("Installyatsiya","https://www.prom.uz/section/installyatsionnye-sistemy/"),("Oshxona, mebelroom.uz","https://mebelroom.uz/kuhni-na-zakaz/"),("Oshxona, smebel.uz","https://smebel.uz/kuhni/kuhni-iz-ldsp"),("Shkaflar","https://service-eco.uz/mebel-na-zakaz/shkafy/kupe/"),("Divanlar","https://www.prom.uz/tags/uglovye-divany/")]

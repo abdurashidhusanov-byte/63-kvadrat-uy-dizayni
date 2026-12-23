@@ -47,14 +47,14 @@
 },
 {
 "n": "K6",
-"name": "Garderob va dush",
-"area": 3.3,
-"step": 12,
-"len": 46
+"name": "Garderob",
+"area": 2.9,
+"step": 15,
+"len": 37
 }
 ],
-"pipe": 259,
-"warm": 29.5,
+"pipe": 250,
+"warm": 29.1,
 "spots": {
 "hall": 3,
 "bath": 4,
