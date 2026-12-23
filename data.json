@@ -1,0 +1,70 @@
+{
+"area": {
+"hall": 3.6,
+"bath": 3.4,
+"kit": 10.5,
+"kid": 9.3,
+"liv": 20.6,
+"bed": 9.9,
+"dress": 5.3
+},
+"tot": 62.7,
+"loops": [
+{
+"n": "K1",
+"name": "Koridor",
+"area": 2.0,
+"step": 15,
+"len": 16
+},
+{
+"n": "K2",
+"name": "Vanna",
+"area": 1.8,
+"step": 10,
+"len": 23
+},
+{
+"n": "K3",
+"name": "Oshxona",
+"area": 7.1,
+"step": 15,
+"len": 57
+},
+{
+"n": "K4",
+"name": "Hol, ovqatlanish qismi",
+"area": 10.6,
+"step": 15,
+"len": 74
+},
+{
+"n": "K5",
+"name": "Hol, divan qismi",
+"area": 4.7,
+"step": 15,
+"len": 43
+},
+{
+"n": "K6",
+"name": "Garderob va dush",
+"area": 3.3,
+"step": 12,
+"len": 46
+}
+],
+"pipe": 259,
+"warm": 29.5,
+"spots": {
+"hall": 3,
+"bath": 4,
+"kit": 4,
+"liv": 11,
+"kid": 4,
+"bed": 3,
+"dress": 4
+},
+"nspot": 33,
+"sock": 44,
+"per": 51.58
+}

@@ -1,0 +1,8 @@
+__pycache__/
+node_modules/
+ve/
+.venv/
+.env*
+/tex/
+/preview/
+/album.html

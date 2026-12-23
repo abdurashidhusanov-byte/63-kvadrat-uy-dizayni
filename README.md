@@ -1,1 +1,22 @@
 # 63-kvadrat-uy-dizayni
+
+63 m² kvartira uchun dizayn loyihasi: minimalizm, neoklassika va budjetli (oboyli) uslublar.
+
+| Fayl | Vazifasi |
+|---|---|
+| `svg/` | o'lchamlar, issiq pol, suv, yoritish va rozetka chizmalari |
+| `render/` | 3D rasmlar (A minimalizm, B neoklassika, C budjetli) |
+| `site/index.html` | loyiha sahifasi, rasmlarni `site/img/` dan oladi |
+| `scene.py`, `lib.py` | 3D model (Blender `bpy`) |
+| `tex.py` | teksturalarni `tex/` ga yaratadi |
+| `draw.py`, `content.py`, `build.py` | chizmalar, matnlar, sahifa va A3 albom |
+
+Qayta yig'ish:
+
+    pip install bpy numpy pillow
+    python3 tex.py && python3 draw.py
+    bash final.sh
+    mkdir -p site/img && cp render/*.jpg site/img/
+    python3 build.py
+
+O'lchamlar rasmdan hisoblangan, ishdan oldin joyida o'lchash kerak.
