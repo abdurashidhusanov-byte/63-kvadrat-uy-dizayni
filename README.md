@@ -20,3 +20,10 @@ Qayta yig'ish:
     python3 build.py
 
 O'lchamlar rasmdan hisoblangan, ishdan oldin joyida o'lchash kerak.
+
+## Tayyor fayllar
+
+- `kvartira-63m2-albom.pdf`: 46 betlik A3 albom
+- `jpeg/`: har uslub bitta rasmda
+- `site/index.html`: tugmali sahifa
+- `cost.py`: material va usta haqi hisobi; `empty.sh`: mebelsiz ko'rinish; `sinov.js`: sahifa tekshiruvi
