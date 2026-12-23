@@ -1,6 +1,6 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
-OUT=sys.argv[1]; S='A' if OUT=='D' else OUT; LX=OUT=='D'                       # A minimal, B neo, C budget
+OUT=sys.argv[1]; S='A' if OUT=='D' else OUT; LX=OUT=='D'; EMPTY=bool(os.environ.get('EMPTY'))                       # A minimal, B neo, C budget
 views=sys.argv[2].split(','); Wd=int(sys.argv[3]) if len(sys.argv)>3 else 1440; SPP=int(sys.argv[4]) if len(sys.argv)>4 else 96
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
 A,BB,C=S=='A',S=='B',S=='C'; H=2.7
@@ -312,6 +312,7 @@ def art(side,pos,c,z,w,h,n):
 def tv(x,y,r,w,z):
     with at(x,y,r): B(-w/2,0,z,w/2,.035,z+w*.565,M['blackg'],.004)
 col('furn')
+FX=lambda n: col(n if EMPTY else 'furn')   # EMPTY=1: ta'mir tugagan, mebelsiz
 # HALL
 cab(.0,.02,.50,1.35,0,2.62,3,'E','front' if not C else 'white')
 B(0,1.36,0,.42,2.02,.03,M['wood']);B(0,1.36,.40,.42,2.02,.45,M['wood'],.004); cush(.21,1.69,.49,.40,.63,.08,M['chair'],.4,.2)
@@ -322,6 +323,7 @@ with at(1.62,1.05,90):
     if BB: cyl(0,0,0,.001,.001,M['metal']); frame('N',.0,-.33,.33,.55,2.05,.03,.03,'metal');B(-.32,.004,.56,.32,.01,2.04,M['mirror'])
     else: B(-.30,.004,.35,.30,.016,2.05,M['metal'],.003);B(-.29,.016,.36,.29,.019,2.04,M['mirror'])
 B(.53,.05,0,1.48,.62,.012,M['rug2'],.004)
+FX('fix')
 # sliding glass partition (parked)
 for z in(2.12,): B(.52,2.17,2.12,1.63,2.23,2.7,M['wall']);B(.52,2.17,2.09,1.63,2.23,2.12,M['metal'])
 def slide(x0,x1,y):
@@ -337,7 +339,7 @@ def shower(x0,y0,x1,y1,wall):   # riser on `wall`
         B(-.35,.012,.0,.35,.06,.004,M['steel'])
 shower(1.78,.36,2.68,1.36,'N'); B(1.786,.366,0,2.68,1.36,.012,M['tilef'])
 B(2.675,.36,.01,2.683,1.05,2.0,M['glass']);B(2.67,.36,2.0,2.688,1.36,2.02,M['metal']);B(1.78,1.352,.01,2.68,1.36,2.0,M['glass']);B(1.78,1.347,2.0,2.69,1.365,2.02,M['metal']);B(2.67,1.345,0,2.69,1.365,2.02,M['metal'])
-cab(2.80,.008,3.50,.20,1.25,2.68,2,'S','front2' if not C else 'white',plinth=0); B(2.80,.008,0,3.50,.20,1.22,M['tilea']);B(2.80,.0,1.215,3.50,.215,1.25,M['top'],.003); vase(3.4,.11,1.25,.55); 
+cab(2.80,.008,3.50,.20,1.25,2.68,2,'S','front2' if not C else 'white',plinth=0); B(2.80,.008,0,3.50,.20,1.22,M['tilea']);B(2.80,.0,1.215,3.50,.215,1.25,M['top'],.003); EMPTY or vase(3.4,.11,1.25,.55); 
 with at(3.13,.20): cush(0,.27,.33,.36,.54,.26,M['gloss'],.5,.6); cush(0,.28,.425,.37,.52,.045,M['gloss'],.35,.62); B(-.12,0,.96,.12,.012,1.12,M['metal'],.004)
 cab(1.786,1.42,2.24,2.15,.32,.80,1,'E','front2',rows=(1,1),plinth=0); B(1.786,1.41,.80,2.26,2.16,.83,M['top'],.004)
 cush(2.03,1.785,.895,.38,.48,.15,M['gloss'],.35,.5); cush(2.03,1.785,.955,.31,.41,.05,M['white'],.35,.5); rod((1.85,1.785,.83),(1.85,1.785,1.12),.014,M['metal']);rod((1.85,1.785,1.11),(1.98,1.785,1.10),.011,M['metal'])
@@ -350,6 +352,7 @@ elif BB:
 else: B(1.79,1.44,1.15,1.81,2.13,1.95,M['mirror'],.002);B(1.79,1.5,1.99,1.86,2.07,2.02,M['lamp'])
 light('AREA',2.0,1.78,2.1,5,WARM,.5); cyl(1.88,2.08,.83,.97,.025,M['pil3']); 
 rod((3.49,1.45,1.15),(3.49,1.95,1.15),.008,M['metal']);B(3.455,1.5,.55,3.485,1.85,1.16,M['linen'],.012)
+FX('furn')
 # KITCHEN
 kx0,kx1=3.666,6.12
 F='front';F2=pick('front2','front','white')
@@ -410,7 +413,7 @@ chair(TX-.98,TY,270);chair(TX+.98,TY,90)
 vase(TX+.12,TY,.76,1.15);cyl(TX-.25,TY+.05,.76,.80,.08,M['pot'],r2=.13)
 # column + shelves
 L0,L1=.99,2.65
-colm=M[pick('acc','wall','wall2')]; B(1.585,5.625,0,2.055,6.105,H-.001,colm)
+FX('fix'); colm=M[pick('acc' if not EMPTY else 'wall','wall','wall2')]; B(1.585,5.625,0,2.055,6.105,H-.001,colm); FX('furn')
 for a,b in((L0,1.585),(2.055,L1)):
     w=M[pick('front2','front','white')]; B(a,5.70,0,b,6.09,.42,w,.003)
     xs=a if a<1.5 else b-.025; B(xs,5.70,0,xs+.025,6.09,H-.002 if not C else 2.1,w,.002)
@@ -559,8 +562,11 @@ for i in range(4):
             for k in range(2):
                 for s in range(3): B(a+.04+k*.30,9.42,z+.024+s*.05,a+.29+k*.30,9.76,z+.07+s*.05,M[qq.choice(['pil1','pil2','throw','linen','sofa'])],.018,3)
         for z in(.10,.40): B(a+.003,9.325,z,b-.003,9.345,z+.28,M['front2' if not BB else 'front'],.003);B(a+.24,9.31,z+.22,b-.24,9.326,z+.23,M['metal'])
+FX('fix')
 shower(.0,8.42,.92,9.87,'S'); B(.92,8.43,.01,.928,9.32,2.05,M['glass']);B(.915,8.43,2.05,.933,9.32,2.07,M['metal']);B(.915,8.83,0,.933,8.845,2.05,M['metal']);rod((.95,8.90,.95),(.95,8.90,1.25),.009,M['metal']);B(.90,9.30,0,.97,YE,H,M['tilew']);B(.90,8.42,0,.94,9.32,.02,M['metal'])
+FX('furn')
 rug(1.25,8.62,2.45,9.20)
+if EMPTY: bpy.data.collections['furn'].hide_render=True
 # ---------- world, sun
 w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=next(n for n in w.node_tree.nodes if n.type=='BACKGROUND');bg.inputs[0].default_value=(.80,.90,1,1);bg.inputs[1].default_value=1.6
 col('sun');s=light('SUN',0,0,5,2.6,(1,.93,.82),.02,aim=(-2.4,.9,3.1));s.data.angle=.03
@@ -593,7 +599,7 @@ for v in views:
     if v!='top':
         d=Vector((t[0]-p[0],-(t[1]-p[1]),0)); cam.rotation_euler=d.to_track_quat('-Z','Y').to_euler(); cd.shift_y=(t[2]-p[2])/d.length*ln/36
     else: cd.shift_y=0
-    cd.lens=ln;cd.clip_start=.06;cd.clip_end=100;sc.view_settings.exposure=ex
+    cd.lens=ln;cd.clip_start=.06;cd.clip_end=100;sc.view_settings.exposure=ex-({'kitchen':.6,'kid':.25,'top':.1}.get(v,0) if EMPTY else 0)
     bpy.data.collections['ceil'].hide_render=v=='top'
-    sc.render.resolution_x=Wd if v!='top' else int(Wd*.85);sc.render.resolution_y=int(sc.render.resolution_x*asp);sc.render.filepath=f'{HERE}/render/{OUT}_{v}.jpg'
+    sc.render.resolution_x=Wd if v!='top' else int(Wd*.85);sc.render.resolution_y=int(sc.render.resolution_x*asp);sc.render.filepath=f'{HERE}/render/{OUT}{'x' if EMPTY else ''}_{v}.jpg'
     bpy.ops.render.render(write_still=True);print('DONE',OUT,v,flush=True)
