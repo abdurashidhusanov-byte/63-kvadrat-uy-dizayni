@@ -1,6 +1,6 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
-S=sys.argv[1]                       # A minimal, B neo, C budget
+OUT=sys.argv[1]; S='A' if OUT=='D' else OUT; LX=OUT=='D'                       # A minimal, B neo, C budget
 views=sys.argv[2].split(','); Wd=int(sys.argv[3]) if len(sys.argv)>3 else 1440; SPP=int(sys.argv[4]) if len(sys.argv)>4 else 96
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
 A,BB,C=S=='A',S=='B',S=='C'; H=2.7
@@ -32,7 +32,15 @@ mat('drape',pick('#cfc3b1','#8e9a97','#bcb59f'),.95,sheen=.3,fuzz=200); sheer('t
 mat('leaf','#4d6b43',.55,sheen=.1); mat('pot',pick('#d8d0c4','#efe9df','#c9a184'),.7); mat('soil','#3a2e25',1)
 mat('kid1',pick('#93a596','#8fa3ab','#7f9aa0'),.95,fuzz=200); mat('kid2',pick('#d0a98a','#d5b48f','#d8b06c'),.95,fuzz=200)
 mat('lamp','#ffe2bd',.5,emit_=9); mat('globe','#ffe9cd',.4,emit_=4.5); mat('led','#ffdcae',.5,emit_=5); mat('shade','#fbeeda',.9,emit_=.9)
-for i in(1,2,3): pass
+if LX:   # D: luxury look on a budget. Same shapes as A, dark wood + brass + marble-look tile
+    mat('wall','#ddd3c5',.9,fuzz=60);mat('wall2','#d2c6b6',.9,fuzz=60)
+    mat('acc','#ffffff',.42,tex='ven_walnut',size=(2.6,1.0),rot=1);mat('front2','#ffffff',.42,tex='ven_walnut',size=(2.2,.9),rot=1);mat('wood','#ffffff',.38,tex='ven_walnut',size=(1.8,.7))
+    mat('acc_bed','#a8968a',.88,fuzz=60);mat('acc_kid','#b9b3a4',.88)
+    mat('floor','#e4d6c6',.4,tex='oak_lam',size=(2.5,1.75),bump=.1,rot=1);mat('tilef','#ffffff',.14,tex='marble',size=(1.2,.6));mat('tilew','#ffffff',.14,tex='marble',size=(1.2,.6));mat('tilea','#c9bcae',.3,tex='stone',size=(1.2,.6))
+    mat('splash','#ffffff',.12,tex='slab',size=(2.2,1.1));mat('top','#ffffff',.12,tex='slab',size=(2.2,1.1))
+    mat('front','#d8cdbf',.5);mat('low','#ffffff',.42,tex='ven_walnut',size=(2.2,.9),rot=1);mat('metal','#b08d57',.24,1);mat('black','#8c6c3f',.28,1)
+    mat('sofa','#a59282',.95,sheen=.5,fuzz=140);mat('sofa2','#7d6a5d',.95,sheen=.5,fuzz=200);mat('chair','#b98f6a',.9,sheen=.5,fuzz=200);mat('head','#8f7b6c',.93,sheen=.7,fuzz=160)
+    mat('pil1','#5d4439',.95,sheen=.5,fuzz=200);mat('pil3','#b98f6a',.95,sheen=.5,fuzz=200);mat('throw','#8f7b6c',.97,sheen=.5,fuzz=160);mat('drape','#9c8878',.95,sheen=.4,fuzz=200);mat('rug','#cfc3b4',1,fuzz=90);mat('kid1','#7f8f88',.95,fuzz=200);mat('kid2','#c39a78',.95,fuzz=200)
 WARM=pick((1,.94,.86),(1,.93,.84),(1,.95,.88))
 EXTRA=1
 # ---------- shell
@@ -62,7 +70,7 @@ def floor(r,m):
     x0,y0,x1,y1=R[r]; col('floor'); B(x0-.08,y0-.08,-.05,x1+.08,y1+.08,0,M[m])
 floor('kid','floor');floor('bed','floor');floor('liv','floor');floor('hall','tilef' ); 
 col('floor')
-floor('kit','floor' if A else 'tilef'); floor('bath','tilef'); B(-.1,8.35,-.05,3.66,YE+.1,.001,M['floor']); B(0,8.42,-.05,.92,YE,.004,M['tilef'])
+floor('kit','floor' if A and not LX else 'tilef'); floor('bath','tilef'); B(-.1,8.35,-.05,3.66,YE+.1,.001,M['floor']); B(0,8.42,-.05,.92,YE,.004,M['tilef'])
 col('ceil'); B(-O,-O,H,XE+.42,YE+.42,H+.1,M['ceil'])
 # door thresholds
 def liner(r,side,m,ops=(),z0=0,z1=H,t=.006,a=None,b=None):
@@ -120,6 +128,13 @@ if BB:
         P=(pos,a,.88,pos+(.025 if side=='W' else -.025),b,.92) if side in'WE' else (a,pos,.88,b,pos+(.025 if side=='N' else -.025),.92)
         B(*P,M['white'],.006)
     pan('W',.006,2.4,8.2,5); pan('E',3.504,3.4,5.0,2);pan('E',3.504,6.05,8.2,2);pan('S',8.264,.0,2.45,2);pan('S',9.874,3.72,6.7,3);pan('N',6.706,3.72,6.7,3);pan('S',3.394,3.72,6.7,3);pan('E',1.624,.05,2.28,2);pan('W',3.666,6.75,8.35,1)
+if LX:   # slatted MDF panels: behind the sofa and beside the headboard
+    k=0
+    while .03+k*.06<2.44: B(.03+k*.06,8.235,.06,.03+k*.06+.034,8.264,H-.01,M['acc'],.004); k+=1
+    for a,b in((3.68,4.30),(6.02,6.72)):
+        k=0
+        while a+k*.06+.034<b: B(a+k*.06,9.845,0,a+k*.06+.034,9.874,H-.01,M['acc'],.004); k+=1
+    B(2.47,8.25,.0,2.485,8.264,H-.01,M['metal'])
 # doors
 def door(x,y,r,w=.85,m=None,front=False,both=True):
     m=m or M[pick('wall2' if 0 else 'white','white','white')]
@@ -459,6 +474,7 @@ if not C:
 plant(3.2,6.62 if 0 else 4.4+.0,.01,.01) if 0 else None
 plant(.30,5.35,1.45,.16,20,seed=5)
 if BB: art('S',8.25,.68,1.72,.52,.72,'art1');art('S',8.25,1.78,1.72,.52,.72,'art2')
+elif LX: art('S',8.232,1.35,1.62,.95,.72,'art1')
 elif C: art('S',8.262,.85,1.65,.46,.64,'art3');art('S',8.262,1.45,1.65,.46,.64,'art1')
 else: art('S',8.262,1.35,1.62,.95,.72,'art1')
 if A: art('W',.008,4.0,1.6,.75,1.0,'art2')
@@ -579,5 +595,5 @@ for v in views:
     else: cd.shift_y=0
     cd.lens=ln;cd.clip_start=.06;cd.clip_end=100;sc.view_settings.exposure=ex
     bpy.data.collections['ceil'].hide_render=v=='top'
-    sc.render.resolution_x=Wd if v!='top' else int(Wd*.85);sc.render.resolution_y=int(sc.render.resolution_x*asp);sc.render.filepath=f'{HERE}/render/{S}_{v}.jpg'
-    bpy.ops.render.render(write_still=True);print('DONE',S,v,flush=True)
+    sc.render.resolution_x=Wd if v!='top' else int(Wd*.85);sc.render.resolution_y=int(sc.render.resolution_x*asp);sc.render.filepath=f'{HERE}/render/{OUT}_{v}.jpg'
+    bpy.ops.render.render(write_still=True);print('DONE',OUT,v,flush=True)
