@@ -63,7 +63,7 @@ def ph_(y0,y1,xs,doors):
     for a,b in doors: wallbox(x,y0,0,a,y1,H); wallbox(a,y0,2.1,b,y1,H); x=b
     wallbox(x,y0,0,xs[1],y1,H)
 pv(X1,X2,(0,8.42),[(2.44,3.29),(5.09,5.94)]); pv(1.63,1.78,(0,2.33),[]); ph_(2.18,2.33,(1.78,X1),[(2.62,3.42)])
-ph_(3.40,3.55,(X2,XE),[]); ph_(6.55,6.70,(X2,XE),[]); ph_(8.27,8.42,(0,X1),[(2.56,3.41)]); wallbox(0,2.03,0,.52,2.33,H); wallbox(1.59,5.63,0,2.05,6.10,H)
+ph_(3.40,3.55,(X2,XE),[]); ph_(6.55,6.70,(X2,XE),[]); ph_(8.27,8.42,(0,X1),[(2.56,3.41)]); wallbox(0,2.03,0,.52,2.33,H)
 D={'k':(2.44,3.29),'c':(5.09,5.94)}
 R=dict(hall=(0,0,1.63,2.33),bath=(1.78,0,3.51,2.18),kit=(3.66,0,XE,3.40),kid=(3.66,3.55,XE,6.55),liv=(0,2.33,3.51,8.27),bed=(3.66,6.70,XE,YE),dress=(0,8.42,3.66,YE))
 def floor(r,m):
@@ -88,7 +88,7 @@ def liner(r,side,m,ops=(),z0=0,z1=H,t=.006,a=None,b=None):
     P(p,s1,z0,z1)
 kd=(2.44,3.29,0,2.1);cd=(5.09,5.94,0,2.1);bd=(2.62,3.42,0,2.1);md=(2.56,3.41,0,2.1);ed=(.52,1.49,0,2.1)
 liner('hall','W','wall');liner('hall','E','wall');liner('hall','N','wall',[ed])
-liner('liv','W','acc' if C else 'wall');liner('liv','E','wall',[kd,cd]);liner('liv','N','wall',[bd],a=1.63,b=3.51);liner('liv','S','acc' if not C else 'wall',[md])
+AY=5.868 if BB else 5.78; liner('liv','W','acc' if C else 'wall',a=2.33,b=AY); liner('liv','W','acc',a=AY,b=8.27);liner('liv','E','wall',[kd,cd]);liner('liv','N','wall',[bd],a=1.63,b=3.51);liner('liv','S','wall',[md])
 liner('kit','N','wall');liner('kit','W','wall',[kd]);liner('kit','S','wall2');liner('kit','E','wall',wins[:2])
 liner('kid','N','wall');liner('kid','S','acc_kid' if not C else 'wall');liner('kid','W','wall',[cd]);liner('kid','E','wall' if not C else 'wall',wins[2:3])
 if C: liner('kid','N','acc_kid',t=.008)
@@ -130,11 +130,11 @@ if BB:
     pan('W',.006,2.4,8.2,5); pan('E',3.504,3.4,5.0,2);pan('E',3.504,6.05,8.2,2);pan('S',8.264,.0,2.45,2);pan('S',9.874,3.72,6.7,3);pan('N',6.706,3.72,6.7,3);pan('S',3.394,3.72,6.7,3);pan('E',1.624,.05,.66,1,.08);pan('E',1.624,1.44,2.28,1,.08);pan('W',3.666,6.75,8.35,1)
 if LX:   # slatted MDF panels: behind the sofa and beside the headboard
     k=0
-    while .03+k*.06<2.44: B(.03+k*.06,8.235,.06,.03+k*.06+.034,8.264,H-.01,M['acc'],.004); k+=1
+    while 5.80+k*.06<8.23: B(.006,5.80+k*.06,.06,.035,5.80+k*.06+.034,H-.01,M['acc'],.004); k+=1
     for a,b in((3.68,4.30),(6.02,6.72)):
         k=0
         while a+k*.06+.034<b: B(a+k*.06,9.845,0,a+k*.06+.034,9.874,H-.01,M['acc'],.004); k+=1
-    B(2.47,8.25,.0,2.485,8.264,H-.01,M['metal'])
+    B(.006,5.77,.0,.03,5.785,H-.01,M['metal'])
 # doors
 def door(x,y,r,w=.85,m=None,front=False,both=True):
     m=m or M[pick('wall2' if 0 else 'white','white','white')]
@@ -213,13 +213,13 @@ def ring(x,y,z,r,e):
 def disc(x,y,r,e): cyl(x,y,H-.06,H,r,M['white'],bev=.015); cyl(x,y,H-.066,H-.03,r-.02,M['globe']); light('AREA',x,y,H-.08,e,WARM,r*1.5)
 TX,TY=1.75,3.98    # dining table
 if A: 
-    ring(TX,TY,1.78,.42,26); B(1.0,6.60,H-.028,2.9,6.632,H-.0,M['black'],.002)
-    for x in(1.3,1.8,2.3,2.7): cyl(x,6.616,H-.15,H-.03,.026,M['black']); light('SPOT',x,6.616,H-.16,9,WARM,.03,spot=60,aim=(x-.1,7.6,.4))
+    ring(TX,TY,1.78,.42,26); B(1.50,5.95,H-.028,1.532,8.0,H-.0,M['black'],.002)
+    for y in(6.2,6.75,7.3,7.85): cyl(1.516,y,H-.15,H-.03,.026,M['black']); light('SPOT',1.516,y,H-.16,9,WARM,.03,spot=60,aim=(.1,y,1.2))
     ring(5.15,8.45,2.35,.30,16)
     for y in(.0,): pass
     pend(5.95,2.15,1.62,'dome',18); pend(6.33,2.15,1.62,'dome',18) if 0 else None
     disc(5.0,5.05,.23,18)
-    B(0.03,2.4,H-.012,.05,8.2,H-.004,M['led'])
+    B(0.045,2.4,H-.012,.065,8.2,H-.004,M['led'])
 if BB: chand(TX,TY,2.02,.34,8,20); chand(1.75,7.0,2.30,.24,6,14); chand(5.15,8.35,2.28,.25,6,14); pend(6.05,2.15,1.75,'globe',16); disc(5.0,5.05,.24,18)
 if C: pend(TX,TY,1.80,'drum',24); disc(1.75,7.0,.26,22); disc(5.15,8.3,.26,20); pend(6.05,2.15,1.65,'dome',18); disc(5.0,5.05,.24,18)
 # ---------- furniture parts
@@ -411,22 +411,12 @@ else:
 for x in(-.38,.38): chair(TX+x,TY-.60,0);chair(TX+x,TY+.60,180)
 chair(TX-.98,TY,270);chair(TX+.98,TY,90)
 vase(TX+.12,TY,.76,1.15);cyl(TX-.25,TY+.05,.76,.80,.08,M['pot'],r2=.13)
-# column + shelves
-L0,L1=.99,2.65
-FX('fix'); colm=M[pick('acc' if not EMPTY else 'wall','wall','wall2')]; B(1.585,5.625,0,2.055,6.105,H-.001,colm); FX('furn')
-for a,b in((L0,1.585),(2.055,L1)):
-    w=M[pick('front2','front','white')]; B(a,5.70,0,b,6.09,.42,w,.003)
-    xs=a if a<1.5 else b-.025; B(xs,5.70,0,xs+.025,6.09,H-.002 if not C else 2.1,w,.002)
-    top=H if not C else 2.1
-    for z in(.85,1.28,1.71,2.12 if not C else 2.08): B(a,5.70,z,b,6.09,z+.025,w,.002)
-    if A: 
-        for z in(.85,1.28,1.71,2.12): B(a+.03,5.72,z-.006,b-.03,5.735,z,M['led'])
-    q=a+.08; books(q,5.88,.445,7);vase(q+.35,5.9,.875,.7,'pot',False);books(q,5.88,1.305,6);cyl(q+.2,5.88,1.735,1.86,.06,M['pil3']);books(q+.22,5.9,.445,2,flat=True)
-B(L0,6.09,.18,L1,6.32,.42,M[pick('front2','front','front2')],.004) if 1 else None
-if BB: B(L0-.01,6.09,.42,L1+.01,6.34,.445,M['top'],.004)
-tv((L0+L1)/2,6.12,0,1.12,.78)
-rug(.35,6.42,3.05,8.05)
-# sofa corner : along S wall, chaise W
+# TV wall (E), low console; sofa stands opposite
+B(3.20,6.15,.18,3.503,7.55,.42,M[pick('front2','front','front2')],.004)
+if BB: B(3.18,6.14,.42,3.503,7.56,.445,M['top'],.004)
+tv(3.505,6.85,90,1.25,.78); vase(3.34,7.36,.42 if not BB else .445,.62); books(3.34,6.34,.42 if not BB else .445,3,flat=True)
+rug(.50,5.98,2.45,8.10)
+# sofa corner: back to W wall, chaise at the dining side (local coords rotated)
 def sofa():
     c=M['sofa']; y1=8.24;x0=.03
     if A:
@@ -454,6 +444,7 @@ def sofa():
         for x in(.55,1.25,1.88):
             with at(x,8.0,180,.43):
                 with tilt(0,0,0,12): cush(0,0,.18,.62,.17,.38,c,.5,.25)
+SF=at(8.27,5.82,90);SF.__enter__()
 sofa()
 def P2(x,y,z,s,m,yaw=0): pil(x,y,z,s,M[m],14 if 0 else 16,180+yaw)
 P2(.32,7.74,.45,.46,'pil1',35);P2(.62,7.76,.45,.40,'pil2',12);P2(1.98,7.76,.45,.46,'pil3',-20);P2(1.70,7.72,.45,.38,'pil2',-8)
@@ -469,17 +460,18 @@ else:
         for y in(6.82,7.15): rod((x,y,0),(x,y,.36),.016,M['white'])
 zt=.33 if A else .41 if BB else .39
 books(1.55,7.0,zt,2,flat=True);vase(1.78,7.02,zt,.6)
+SF.__exit__()
 # floor lamp
 if not C:
     lx,ly=3.24,7.62 if 0 else 7.9
-    lx,ly=(2.5,7.95) if 0 else (.22,6.45)
+    lx,ly=(2.5,7.95) if 0 else (.22,5.60)
     cyl(lx,ly,0,.02,.13,M['metal']);rod((lx,ly,0),(lx,ly,1.5),.009,M['metal']);cyl(lx,ly,1.42,1.68,.15,M['shade'],cap=False,r2=.13);light('POINT',lx,ly,1.55,7,WARM,.06)
 plant(3.2,6.62 if 0 else 4.4+.0,.01,.01) if 0 else None
-plant(.30,5.35,1.45,.16,20,seed=5)
-if BB: art('S',8.25,.68,1.72,.52,.72,'art1');art('S',8.25,1.78,1.72,.52,.72,'art2')
-elif LX: art('S',8.232,1.35,1.62,.95,.72,'art1')
-elif C: art('S',8.262,.85,1.65,.46,.64,'art3');art('S',8.262,1.45,1.65,.46,.64,'art1')
-else: art('S',8.262,1.35,1.62,.95,.72,'art1')
+plant(2.12,7.98,1.45,.16,20,seed=5)
+if BB: art('W',.012,6.436,1.72,.52,.72,'art1');art('W',.012,7.572,1.72,.52,.72,'art2')
+elif LX: art('W',.036,7.0,1.62,.95,.72,'art1')
+elif C: art('S',8.262,1.05,1.65,.46,.64,'art3');art('S',8.262,1.65,1.65,.46,.64,'art1')
+else: art('W',.008,7.0,1.62,.95,.72,'art1')
 if A: art('W',.008,4.0,1.6,.75,1.0,'art2')
 if BB:
     with at(.012,4.0,270): frame('N',0,-.55,.55,1.02,2.38,.035,.03,'metal');B(-.53,.006,1.03,.53,.014,2.37,M['mirror'])
@@ -575,8 +567,8 @@ c.max_bounces=6;c.diffuse_bounces=3;c.glossy_bounces=3;c.transmission_bounces=6;
 sc.render.use_persistent_data=True; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=93
 cd=bpy.data.cameras.new('c');cam=bpy.data.objects.new('c',cd);sc.collection.objects.link(cam);sc.camera=cam
 V=dict( # cam, target, lens, hide-rule (axis,sign,plane), exposure, aspect
- sofa=((3.78,6.42,1.35),(.75,7.95,.85),18,[('x',1,3.465)],.45,.6667),
- tv=((3.30,8.22,1.40),(1.35,5.3,1.10),18,[('y',1,8.2)],.45,.6667),
+ sofa=((3.78,5.55,1.35),(.55,7.35,.85),18,[('x',1,3.465)],.45,.6667),
+ tv=((.22,8.10,1.45),(2.75,5.35,1.02),18,[('y',1,8.2)],.45,.6667),
  dining=((3.38,2.42,1.50),(1.15,5.0,1.02),17.5,[('y',-1,2.36)],.45,.6667),
  kitchen=((6.60,3.42,1.50),(4.45,.35,1.10),17.5,[('y',1,3.36)],pick(.05,-.05,.05),.6667),
  bed=((3.98,6.74,1.50),(5.62,9.45,.88),17.5,[('y',-1,7.01)],.4,.6667),

@@ -4,11 +4,11 @@
 "bath": 3.4,
 "kit": 10.5,
 "kid": 9.3,
-"liv": 20.6,
+"liv": 20.8,
 "bed": 9.9,
 "dress": 5.3
 },
-"tot": 62.7,
+"tot": 62.9,
 "loops": [
 {
 "n": "K1",
@@ -41,9 +41,9 @@
 {
 "n": "K5",
 "name": "Hol, divan qismi",
-"area": 4.7,
+"area": 4.9,
 "step": 15,
-"len": 43
+"len": 45
 },
 {
 "n": "K6",
@@ -53,8 +53,8 @@
 "len": 37
 }
 ],
-"pipe": 250,
-"warm": 29.1,
+"pipe": 252,
+"warm": 29.3,
 "spots": {
 "hall": 3,
 "bath": 4,
