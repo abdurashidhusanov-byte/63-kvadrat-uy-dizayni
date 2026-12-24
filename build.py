@@ -103,7 +103,7 @@ dp('olcham',"Xonalar o'lchami",f'<table>{rooms}<tr><td>Jami</td><td></td><td>{uz
 dp('issiq_pol',f"Issiq pol: 6 kontur, {D['pipe']} m",loops+f"<p>Isitiladigan maydon {uz(D['warm'])} m². Quvur PEX yoki PE-RT 16×2, qadam 15 sm, vannada 10 sm. Yotoqxonalarda radiator. Yakuniy hisobni isitish ustasi tasdiqlaydi.</p>")
 dp('suv',"Suv va kanalizatsiya",f"<ol>{li(WAT)}</ol><p>Suv ko'cha eshigi yonidan kiradi. ST: stoyak, vannadagi shaxtada deb olindi, joyida tekshiring.</p>")
 dp('svet',f"Yoritish: {D['nspot']} spot, 5 lyustra",'<ol>'+li([b for a,b in LT])+'</ol><p>3000 K, oshxona ish joyida 4000 K, CRI 90 dan yuqori.</p>')
-dp('rozetka',f"Rozetkalar: {D['sock']} dona","<p>Balandlik: odatda 30 sm, tumba yonida 65, stoleshnitsa ustida 110, TV orqasida 115 sm. Vannada IP44, dushdan 60 sm uzoqda. Dastlabki joylashuv; liniyalar sxemasi alohida chiziladi.</p>")
+dp('rozetka',f"Rozetkalar: {D['sock']} dona","<p>Balandlik: odatda 30 sm, tumba yonida 65, stoleshnitsa ustida 110, TV orqasida 115 sm. Vannada IP44, dushdan 60 sm uzoqda. Bu dastlabki joylashuv. Ustaga ish-chizmalari-premium.pdf beriladi, aniq joylar o'shanda.</p>")
 for s,v in STY.items():
     if not ok(*[f'{s}_{q[0]}' for q in RM],s+'_top'): print('albomda yoq:',s); continue
     pg(f'<figure>{im(s,"top")}</figure><div><h2>{v["n"]}</h2><p>{e(v["d"])}</p><p>{e(v["l"])}</p><ul>'+''.join(f'<li><i style="background:{a}"></i><b>{e(b)}</b> {e(c)}</li>' for a,b,c in v['m'])+'</ul></div>','dr st')

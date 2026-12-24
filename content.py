@@ -48,7 +48,7 @@ SAVE=[("Yotoqxona dushi olib tashlandi","Kanalizatsiya muammosi yo'qoldi. Garder
 ("Gipsokarton shift faqat hol, koridor, vanna va garderobda","Oshxona va yotoqxonalarda shift shpatlyovka qilinib bo'yaladi. Spot 33 emas, 22 dona."),
 ("Reyka faqat divan orqasida, lyustralar soddaroq","Bu faqat \"Premium, arzon yechim\" uchun. Karavot orqasi to'qroq bo'yoq bilan ajratiladi."),
 ("Bularda tejamang","Gidroizolyatsiya, issiq pol quvuri, mis kabel va УЗО. Hammasi pol va devor ichida qoladi, keyin buzib tuzatiladi.")]
-ENG=[("Kabel","Uzkabel ВВГнг-LS, mis","Rozetkaga 3×2,5 (180 m), svetga 3×1,5 (150 m). Elektr plita bo'lsa, unga alohida 3×6. Smetadagi АВВГ belgisi alyuminiy degani, almashtiring."),
+ENG=[("Kabel","Uzkabel ВВГнг-LS, mis","Rozetkaga 3×2,5 (270 m), svetga 3×1,5 (120 m). Elektr plita bo'lsa, unga alohida 3×6. Smetadagi АВВГ belgisi alyuminiy degani, almashtiring."),
 ("Avtomat va УЗО","CHINT NXB (smetangizda ham bor), qimmatrog'i Schneider","Nam joylar УЗО 30 mA orqali. Pech, kir mashina, idish yuvgich, kotyol va konditsioner uchun alohida avtomat."),
 ("Rozetka, viklyuchatel","Viko yoki Makel. Neoklassikaga Schneider yoki Legrand","53 dona, hammasi bitta seriyadan."),
 ("Suv quvuri","PPR Kalde yoki Pilsa, issiq suvga armaturali","25 mm, 84 m. Suvoqdan oldin bosim bilan sinab, rasmga olib qo'ying."),

@@ -22,7 +22,7 @@ def mat(s,lean=False):   # kotyol va ko'cha eshigi bor, hisobda yo'q. lean: gips
     a(g,'Radiator, 2 xona',22,'seksiya','Calorie 500-96 (smetangizda)',75,'f')
     g='Suv va elektr'
     a(g,'Suv quvuri PPR 25 mm',84,'m','Kalde yoki Pilsa, smeta narxida',17,'f');a(g,'Fitting, kran, kanalizatsiya Ø50 va Ø110',1,"to'plam",'Ostendorf yoki shunga teng',1800,'t')
-    a(g,'Kabel 3×2,5 mis',180,'m','Uzkabel ВВГнг-LS',15,'t');a(g,'Kabel 3×1,5 mis',150,'m','Uzkabel ВВГнг-LS',10,'t');a(g,'Shit, avtomat va УЗО',1,"to'plam",'CHINT NXB, УЗО 30 mA',1400,'t');a(g,'Rozetka va viklyuchatel',53,'dona',P('Viko yoki Makel, mat','Schneider yoki Legrand','Viko yoki Makel, oq','Viko yoki Makel, qora mat'),P(45,55,35,40),'f' if C else 't')
+    a(g,'Kabel 3×2,5 mis',270,'m','Uzkabel ВВГнг-LS',15,'t');a(g,'Kabel 3×1,5 mis',120,'m','Uzkabel ВВГнг-LS',10,'t');a(g,'Shit, avtomat va УЗО',1,"to'plam",'CHINT NXB, УЗО 30 mA',1400,'t');a(g,'Rozetka va viklyuchatel',53,'dona',P('Viko yoki Makel, mat','Schneider yoki Legrand','Viko yoki Makel, oq','Viko yoki Makel, qora mat'),P(45,55,35,40),'f' if C else 't')
     g='Pol va kafel'
     a(g,P('SPC, och eman','Archa naqshli laminat','Laminat 32-klass, eman','Laminat 32-klass, iliq eman'),board,'m²',P('Natisston SPC','Quick-Step 33-klass narxida','Kronospan yoki shunga teng (Europol)','Kronospan yoki shunga teng (Europol)'),P(337.5,295,125,125),'t' if B else 'f')
     a(g,P('Keramogranit 60×120, tosh','Keramogranit 60×120, marmar','Keramogranit 60×120, beton','Keramogranit 60×120, marmar'),tile-(5 if C else 0),'m²',P('Angren','Tashkent kafel','Orient Ceramic','Angren yoki shunga teng, polirovka'),P(120,133,73.2,110),'f')
@@ -33,17 +33,17 @@ def mat(s,lean=False):   # kotyol va ko'cha eshigi bor, hisobda yo'q. lean: gips
     if A:a(g,'Eman rangli MDF panel',8,'m²','mahalliy MDF',300,'t')
     if B:a(g,'Devor moldingi',MOLD,'m','poliuretan yoki polistirol',14,'t');a(g,'Shift karnizi',CORN,'m','poliuretan yoki polistirol',30,'t')
     if C:a(g,'Bir tusli flizelin oboy 1,06×10',15,'rulon','Master Screw System sotadigan "Ottocento"',180,'f');a(g,'Naqshli oboy 1,06×10',4,'rulon','Erismann yoki shunga teng',300,'t')
-    if D:a(g,"Yong'oq rangli MDF reyka 40×16×2780",41 if J else SL,'dona','mahalliy MDF',59,'f')
+    if D:a(g,"Yong'oq rangli MDF reyka 40×16×2780",SL,'dona','mahalliy MDF',59,'f')
     a(g,'Ichki eshik',4,'dona',P('MDF, silliq oq','MDF, ramkali krem',"ekoshpon, oq","MDF ekoshpon"),P(1056,1300,650,850),'t' if B or C else 'f')
     g="Yorug'lik va santexnika"
-    a(g,'Spot 7 Vt',SP_,'dona','CRI 90, 3000 K',45,'t');a(g,'Lyustra va osma chiroq',5,'dona',P('halqa LED','sharli, latun','abajur va plafon','halqa LED, latun rang'),P(900,1300,400,400 if J else 650),'t');a(g,'LED lenta, blok, profil',P(16,8,8,16),'m','24 V',45,'t')
+    a(g,'Spot 7 Vt',SP_,'dona','CRI 90, 3000 K',45,'t');a(g,'Lyustra va osma chiroq',8 if D else 5,'dona',P('halqa LED','sharli, latun','abajur va plafon','halqa LED, latun rang'),P(900,1300,400,330 if J else 520),'t');a(g,'LED lenta, blok, profil',P(16,8,8,16),'m','24 V',45,'t')
     a(g,'Osma unitaz va installyatsiya',1,"to'plam",P('Geberit Duofix va unitaz','Grohe to\'plami','nomsiz 4 tasi 1 da','nomsiz 4 tasi 1 da, latun tugma'),P(3600,7340,1170,1500),'f' if B or C else 't')
     a(g,'Dush oynasi',nd,"to'plam",P('qora profil','latun profil','qora profil','latun rang profil'),P(2800,3500,2000,2400),'t');a(g,'Rakovina, tumba va oyna',1,"to'plam",'buyurtma',P(3000,4200,1900,2400),'t');a(g,'Smesitel va dush ustuni',2+nd,'dona',P('qora mat','mat latun','qora mat','latun rang'),P(750,1100,450,600),'t')
     g='Mebel'
     a(g,'Oshxona',4,'pogon metr',P('MDF plyonka','MDF kraska, ramkali','LDSP','MDF plyonka, yong\'oq'),P(4000,7200,3500,3700),'f');a(g,'Shkaflar, garderob, TV tumba',20.4,'m²',P('LDSP, tutqichsiz','MDF ramkali fasad','LDSP, oq','LDSP, yong\'oq va krem'),P(1250,1700,1170,1170),'f' if C or D else 't')
     a(g,'Burchak divan',1,'dona','mahalliy ishlab chiqaruvchi',P(6300,7700,3300,3700),'f');a(g,'Karavot 160×200, matras bilan',1,'dona','mahalliy ishlab chiqaruvchi',P(5000,6500,3200,3800),'t');a(g,'Bolalar karavoti, matras bilan',2,'dona','LDSP',P(2200,2600,1700,1800),'t')
     a(g,'Stollar va 10 stul',1,"to'plam",'mahalliy',P(8000,11000,5000,6000),'t');a(g,'Tumba, parda, gilam, yozuv stoli',1,"to'plam",'mahalliy',P(8000,11000,5000,6000),'t')
-    pts=44+SP_+9+9;w=[]
+    pts=44+SP_+9+9+(8 if D else 0);w=[]
     def l(n,q,u,lo,hi,pr,src='f'): w.append([n,q,u,lo,hi,pr,src,round(q*pr)])
     l('Suvoq, mayoq bilan',WALL+WET,'m²',35,115,60);l("Shpatlyovka "+('oboy ostiga' if C else "bo'yoq ostiga"),wall,'m²',*((45,75,45) if C else (66,110,70)))
     if C:l('Oboy yopishtirish',wall,'m²',25,45,30);l("Shiftni shpatlyovka va bo'yash",CEIL,'m²',91,155,95)
@@ -53,7 +53,7 @@ def mat(s,lean=False):   # kotyol va ko'cha eshigi bor, hisobda yo'q. lean: gips
     l('Suv va kanalizatsiya quvuri',100,'m',35,45,38);l("Osma unitaz o'rnatish",1,'dona',550,700,550);l("Dush o'rnatish",nd,'dona',1600,2000,1600);l('Rakovina va smesitellar',1,"to'plam",710,950,710);l("Kotyol va radiatorni ulash",1,"to'plam",1700,2500,1900)
     l("Eshik o'rnatish",4,'dona',150,250,180,'t')
     if B:l('Molding va karniz',MOLD+CORN,'m',15,30,20,'t')
-    if D:l('MDF reyka',6 if J else 9,'m²',80,150,100,'t')
+    if D:l('MDF reyka',9,'m²',80,150,100,'t')
     if A:l('MDF panel',7,'m²',80,150,100,'t')
     m1=sum(x[7] for x in L if x[0]!='Mebel');mb=sum(x[7] for x in L if x[0]=='Mebel');wk=sum(x[7] for x in w)
     lo=sum(x[1]*x[3] for x in w);hi=sum(x[1]*x[4] for x in w)

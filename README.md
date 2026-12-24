@@ -24,6 +24,7 @@ O'lchamlar rasmdan hisoblangan, ishdan oldin joyida o'lchash kerak.
 ## Tayyor fayllar
 
 - `kvartira-63m2-albom.pdf`: 46 betlik A3 albom
+- `ish-chizmalari-premium.pdf`: Premium uslub uchun 17 varaq ish chizmasi, A3, 1:50, 1:25 va 1:20 (`python3 ish.py`, keyin `node ishpdf.js`)
 - `jpeg/`: har uslub bitta rasmda
 - `site/index.html`: tugmali sahifa
 - `cost.py`: material va usta haqi hisobi; `empty.sh`: mebelsiz ko'rinish; `sinov.js`: sahifa tekshiruvi
